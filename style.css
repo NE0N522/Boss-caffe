@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* Переменные темы (Telegram подставит свои значения автоматически) */
+:root {
+    --tg-theme-bg-color: #17212b;
+    --tg-theme-text-color: #ffffff;
+    --tg-theme-secondary-bg-color: #242f3d;
+    --tg-theme-button-color: #229ed9;
+    --tg-theme-hint-color: #708499;
+}
+
+body {
+    font-family: 'Roboto', system-ui, sans-serif;
+    background: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    margin: 0;
+    padding: 0;
+}
+
+#header {
+    background: var(--tg-theme-secondary-bg-color);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Категории */
+.category-tab {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    background: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-hint-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.category-tab.active {
+    background: var(--tg-theme-button-color);
+    color: #fff;
+}
+
+/* Карточки меню */
+.menu-card {
+    background: var(--tg-theme-secondary-bg-color);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.1s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 120px;
+    object-cover: cover;
+}
+
+/* Утилиты */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Анимация модалки */
+#order-modal {
+    transition: opacity 0.3s ease;
+}
+
+#order-modal > div {
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}

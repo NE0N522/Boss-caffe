@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Аромат Кофе</title>
+    <!-- Telegram Web App API -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Tailwind для быстрой верстки -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="select-none overflow-x-hidden">
+    <!-- Шапка -->
+    <header id="header" class="sticky top-0 z-40">
+        <div class="text-3xl">☕</div>
+        <div>
+            <h1 class="text-xl font-bold">Арома Кофе</h1>
+            <p class="text-sm opacity-70">Меню • Доставка за 10 мин</p>
+        </div>
+    </header>
+
+    <main class="px-4 pt-4">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Добро пожаловать!</h2>
+            <p id="user-greeting" class="opacity-70 text-sm">Выбирай любимые напитки</p>
+        </div>
+
+        <!-- Категории -->
+        <div id="categories" class="flex gap-2 overflow-x-auto pb-4 no-scrollbar">
+            <!-- Рендерится через JS -->
+        </div>
+
+        <!-- Список товаров -->
+        <div id="menu-list" class="grid grid-cols-2 gap-3 pb-24">
+            <!-- Рендерится через JS -->
+        </div>
+    </main>
+
+    <!-- Модальное окно чека -->
+    <div id="order-modal" class="hidden fixed inset-0 bg-black/80 flex items-end z-50">
+        <div class="bg-[var(--tg-theme-bg-color)] w-full rounded-t-3xl p-6 max-h-[85vh] flex flex-col">
+            <div class="w-12 h-1.5 bg-gray-500 rounded-full mx-auto mb-4 opacity-30"></div>
+            <h3 class="text-2xl font-bold mb-4 text-center">Ваш заказ</h3>
+            
+            <div id="modal-cart-items" class="space-y-4 mb-6 overflow-y-auto flex-1 no-scrollbar">
+                <!-- Элементы корзины -->
+            </div>
+
+            <div class="flex justify-between items-center text-xl pt-4 border-t border-white/10 mb-6">
+                <span>Итого:</span>
+                <span id="modal-total" class="font-bold text-[var(--tg-theme-button-color)]">0 som</span>
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="placeOrder()" class="w-full bg-[var(--tg-theme-button-color)] py-4 rounded-2xl text-white font-bold text-lg active:scale-95 transition-transform">
+                    Подтвердить
+                </button>
+                <button onclick="hideOrderModal()" class="w-full py-2 opacity-60 text-sm">
+                    Назад
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
